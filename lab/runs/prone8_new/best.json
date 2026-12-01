@@ -1,5 +1,5 @@
 {
- "id": "g14c11",
+ "id": "g20c19",
  "params": {
   "mode": "seek3",
   "crawl": {
@@ -111,20 +111,20 @@
    0.0,
    -1.0
   ],
-  "a_th": 0.8903,
-  "k_push": 0.1467,
-  "m_edge": 0.2586,
-  "crawl_amp": 1.0878,
-  "crawl_freq": 0.8963,
-  "spin_amp": 1.0446,
-  "spin_freq": 0.8519,
-  "k_steer": 1.8331,
-  "d_close": 0.1339,
-  "m_close": 0.1063,
-  "a_th_close": 0.8733,
-  "a_th_edge": 1.0517,
-  "m_safe": 0.1332,
-  "d_push": 0.4275,
+  "a_th": 0.866,
+  "k_push": 0.1384,
+  "m_edge": 0.2458,
+  "crawl_amp": 1.0862,
+  "crawl_freq": 0.9249,
+  "spin_amp": 1.0474,
+  "spin_freq": 0.8647,
+  "k_steer": 1.4941,
+  "d_close": 0.1322,
+  "m_close": 0.0999,
+  "a_th_close": 1.0619,
+  "a_th_edge": 1.1375,
+  "m_safe": 0.1298,
+  "d_push": 0.4481,
   "push": {
    "bias": [
     0.3721,
@@ -184,5 +184,5 @@
   "push_left": false,
   "spin_one_way": true
  },
- "fit": 0.98850955316879
+ "fit": 0.8805500621763749
 }

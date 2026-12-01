@@ -12,3 +12,11 @@ gen 10 56.4s r=0.5 best=g10c4 fit=0.866 score=0.694 hold_wins=0/4 per={np.str_('
 gen 11 55.4s r=0.5 best=g11c2 fit=0.943 score=0.750 hold_wins=1/4 per={np.str_('alpha_pressure'): 1.0, np.str_('alpha_chase'): 0.75, np.str_('rookie'): 1.0, 'alpha_chase~inert': 0.75, 'hold': 0.62}
 gen 12 68.1s r=0.5 best=g12c8 fit=0.826 score=0.639 hold_wins=1/4 per={np.str_('vel_pressure'): 0.5, np.str_('rookie'): 0.75, np.str_('alpha_chase'): 1.0, 'rookie~inert': 0.5, 'hold': 0.62}
 gen 13 60.9s r=0.5 best=g13c4 fit=0.892 score=0.694 hold_wins=1/4 per={np.str_('rookie_aggr'): 0.75, np.str_('vel_chase'): 1.0, np.str_('alpha_chase'): 1.0, 'vel_pressure~inert': 0.5, 'hold': 0.62}
+gen 14 66.9s r=0.5 best=g14c11 fit=0.989 score=0.778 hold_wins=0/4 per={np.str_('rookie_aggr'): 1.0, np.str_('vel_chase'): 1.0, np.str_('vel_counter'): 1.0, 'vel_pressure~inert': 1.0, 'hold': 0.5}
+gen 15 66.2s r=0.5 best=g15c0 fit=0.847 score=0.667 hold_wins=1/4 per={np.str_('alpha_chase'): 1.0, np.str_('rookie_aggr'): 1.0, np.str_('vel_counter'): 0.5, 'alpha_chase~inert': 0.5, 'hold': 0.62}
+gen 16 69.5s r=0.5 best=g16c5 fit=0.827 score=0.667 hold_wins=0/4 per={np.str_('alpha_pressure'): 0.5, np.str_('alpha_counter'): 1.0, np.str_('rookie_aggr'): 1.0, 'rookie~inert': 0.75, 'hold': 0.5}
+gen 17 61.3s r=0.5 best=g17c2 fit=0.894 score=0.694 hold_wins=1/4 per={np.str_('pilot'): 0.25, np.str_('rookie'): 1.0, np.str_('alpha_chase'): 1.0, 'alpha_chase~inert': 1.0, 'hold': 0.5}
+gen 18 68.9s r=0.5 best=g18c8 fit=0.901 score=0.722 hold_wins=0/4 per={np.str_('alpha_chase'): 1.0, np.str_('pilot'): 1.0, np.str_('make_default'): 1.0, 'rookie~inert': 0.75, 'hold': 0.5}
+gen 19 62.1s r=0.5 best=g19c0 fit=0.867 score=0.667 hold_wins=1/4 per={np.str_('vel_pressure'): 1.0, np.str_('rookie_aggr'): 1.0, np.str_('make_default'): 0.5, 'rookie~inert': 0.75, 'hold': 0.5}
+gen 20 63.7s r=0.5 best=g20c19 fit=0.881 score=0.694 hold_wins=0/4 per={np.str_('alpha_pressure'): 0.75, np.str_('pilot'): 1.0, np.str_('alpha_chase'): 1.0, 'alpha_chase~inert': 1.0, 'hold': 0.38}
+done

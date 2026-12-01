@@ -47,6 +47,18 @@ Tout est dans [`lab/`](lab/) ; le kit officiel n'est pas copié ici (voir « Rep
 
 Les rapports détaillés : [`RAPPORT_NUIT.md`](RAPPORT_NUIT.md) (fighter debout, nuit précédente) et [`PLAN_DEMAIN.md`](PLAN_DEMAIN.md).
 
+## Après le tournoi : modules corrigés
+
+Une fois l'erreur d'horloge corrigée (durée d'essai toujours à 30 s), les trois modules du robot couché ont été réentraînés dans les vraies conditions de combat :
+
+| Module | Exercice | Résultat |
+|---|---|---|
+| Rampement vers les jambes | `forward_drill.py` (vraie première seconde de combat, vrais adversaires) | **50 cm/s en ligne droite**, rotation quasi nulle |
+| Pivot depuis la position couchée | `spin_drill.py` | **0,92 tour/s**, sans changer de flanc |
+| Poussée en situation de combat | `push_drill.py --combat` | **48,6 cm** de recul d'une masse inerte |
+
+Assemblé tel quel, le nouveau robot sort plus de robots au sol mais sort souvent lui-même du cercle (0,547 sur 96 combats à 0,5 m). Après 21 générations de réoptimisation du pilotage à 0,5 m (`prone_search.py --sym --levers --push-levers --radius 0.5`), il passe à 0,677, avec 11 défaites au lieu de 37. Il reste derrière le vainqueur du tournoi (0,766 sur les mêmes combats). Résultats dans `lab/runs/forward_drill/`, `lab/runs/spin_drill/`, `lab/runs/push_clock/` et `lab/runs/prone8_new/`.
+
 ## Reproduire
 
 ```bash
