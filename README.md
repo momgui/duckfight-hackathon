@@ -1,6 +1,6 @@
 # DuckFight Hackathon : le robot qui se bat couché
 
-**1ʳᵉ place sur 6 équipes** au DuckFightClub Physical AI Hackathon (AI Tinkerers Paris, 1ᵉʳ décembre 2026).
+**Équipe guido : 1ʳᵉ place sur 6 équipes** au DuckFightClub Physical AI Hackathon (AI Tinkerers Paris, 1ᵉʳ décembre 2026).
 
 Le tournoi oppose deux canards bipèdes simulés (MuJoCo) dans un ring circulaire de 0,5 m de rayon. Un combat dure 30 s, on gagne en faisant sortir l'adversaire, et la fin du temps donne un nul. Chaque équipe dépose une seule politique ONNX (72 observations en entrée, 14 consignes d'articulation en sortie, contrat `sumo_v1`).
 
