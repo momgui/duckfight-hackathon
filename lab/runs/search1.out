@@ -1,0 +1,40 @@
+gen 0 r=0.5 571.5s best=0.625 mean_c=0.432 pop=0.286 pA=0.43
+gen 1 r=0.5 1045.0s best=0.648 mean_c=0.625 pop=0.384 pA=0.39
+gen 2 r=1.0 1860.9s best=0.568 mean_c=0.511 pop=0.481 pA=0.37
+gen 3 r=0.5 1030.2s best=0.705 mean_c=0.670 pop=0.542 pA=0.35
+gen 4 r=0.5 852.2s best=0.682 mean_c=0.659 pop=0.583 pA=0.28
+   VAL mean: score=0.595 W27/D103/L2
+   VAL g4c16: score=0.587 W37/D81/L14
+   VAL g4c11: score=0.602 W31/D97/L4
+   VAL g4c5: score=0.576 W25/D102/L5
+gen 5 r=1.0 1495.8s best=0.614 mean_c=0.534 pop=0.533 pA=0.43
+gen 6 r=0.5 959.8s best=0.750 mean_c=0.568 pop=0.637 pA=0.33
+gen 7 r=0.5 948.2s best=0.750 mean_c=0.648 pop=0.641 pA=0.46
+gen 8 r=1.0 1359.1s best=0.636 mean_c=0.557 pop=0.533 pA=0.48
+gen 9 r=0.5 806.8s best=0.784 mean_c=0.670 pop=0.682 pA=0.69
+   VAL mean: score=0.663 W59/D57/L16
+   VAL g9c14: score=0.659 W59/D56/L17
+   VAL g9c23: score=0.606 W49/D62/L21
+   VAL g9c17: score=0.606 W49/D62/L21
+   league: ['champ_g9']
+gen 10 r=0.5 777.8s best=0.781 mean_c=0.708 pop=0.683 pA=0.75
+gen 11 r=1.0 1192.4s best=0.688 mean_c=0.562 pop=0.591 pA=0.85
+gen 12 r=0.5 838.3s best=0.792 mean_c=0.760 pop=0.694 pA=0.90
+gen 13 r=0.5 698.0s best=0.802 mean_c=0.781 pop=0.717 pA=0.90
+gen 14 r=1.0 927.9s best=0.698 mean_c=0.677 pop=0.626 pA=0.90
+   VAL mean: score=0.674 W61/D56/L15
+   VAL g14c1: score=0.716 W66/D57/L9
+   VAL g14c16: score=0.727 W65/D62/L5
+   VAL g14c9: score=0.708 W66/D55/L11
+gen 15 r=0.5 685.2s best=0.771 mean_c=0.677 pop=0.714 pA=0.90
+gen 16 r=0.5 599.5s best=0.823 mean_c=0.740 pop=0.714 pA=0.90
+gen 17 r=1.0 819.5s best=0.656 mean_c=0.656 pop=0.596 pA=0.90
+gen 18 r=0.5 596.1s best=0.812 mean_c=0.760 pop=0.717 pA=0.90
+gen 19 r=0.5 608.9s best=0.812 mean_c=0.812 pop=0.710 pA=0.90
+   VAL mean: score=0.746 W76/D45/L11
+   VAL g19c0: score=0.754 W71/D57/L4
+   VAL g19c7: score=0.723 W68/D55/L9
+   VAL g19c18: score=0.678 W59/D61/L12
+   league: ['champ_g9', 'champ_g19']
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

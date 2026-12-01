@@ -1,0 +1,30 @@
+1728 bouts
+done in 549s
+
+PANEL (11 opponents x seeds x 2 sides)
+  v1_g19c0       r0.5 0.790 (W114 D50 L12, worst 0.41) | r1.0 0.665 (W62 D110 L4, worst 0.44)
+  v1_mean19      r0.5 0.773 (W109 D54 L13, worst 0.47) | r1.0 0.662 (W65 D103 L8, worst 0.38)
+  v1_g14c16      r0.5 0.744 (W105 D52 L19, worst 0.44) | r1.0 0.634 (W60 D103 L13, worst 0.38)
+  v3_g5c11       r0.5 0.685 (W101 D39 L36, worst 0.34) | r1.0 0.659 (W73 D86 L17, worst 0.34)
+
+HEAD TO HEAD (W/D/L for the first named)
+  v1_g19c0 vs v1_mean19 @ 0.5              W2 D12 L2
+  v1_g19c0 vs v1_mean19 @ 1.0              W0 D15 L1
+  v1_g19c0 vs v1_g14c16 @ 0.5              W1 D14 L1
+  v1_g19c0 vs v1_g14c16 @ 1.0              W0 D16 L0
+  v1_g19c0 vs v3_g5c11 @ 0.5               W6 D8 L2
+  v1_g19c0 vs v3_g5c11 @ 1.0               W2 D13 L1
+  v1_g19c0 vs rookie @ 0.5                 W8 D7 L1
+  v1_g19c0 vs rookie @ 1.0                 W0 D15 L1
+  v1_mean19 vs v1_g14c16 @ 0.5             W3 D11 L2
+  v1_mean19 vs v1_g14c16 @ 1.0             W1 D15 L0
+  v1_mean19 vs v3_g5c11 @ 0.5              W9 D6 L1
+  v1_mean19 vs v3_g5c11 @ 1.0              W3 D11 L2
+  v1_mean19 vs rookie @ 0.5                W9 D5 L2
+  v1_mean19 vs rookie @ 1.0                W3 D12 L1
+  v1_g14c16 vs v3_g5c11 @ 0.5              W5 D5 L6
+  v1_g14c16 vs v3_g5c11 @ 1.0              W3 D12 L1
+  v1_g14c16 vs rookie @ 0.5                W5 D6 L5
+  v1_g14c16 vs rookie @ 1.0                W3 D12 L1
+  v3_g5c11 vs rookie @ 0.5                 W9 D1 L6
+  v3_g5c11 vs rookie @ 1.0                 W1 D14 L1

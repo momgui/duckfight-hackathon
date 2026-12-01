@@ -1,0 +1,21 @@
+{
+ "k_push": -0.01405,
+ "k_lead": 0.02972,
+ "k_side": -0.00534,
+ "m_danger": 0.07887,
+ "danger_rel": 0.00255,
+ "esc_flank": -0.89302,
+ "g_yaw": 3.35516,
+ "yaw_max": 1.34218,
+ "a_turn": 0.56826,
+ "yaw_turn": 1.5988,
+ "speed": 0.59711,
+ "floor": 0.40054,
+ "vx_turn": 0.04519,
+ "boost": 0.14321,
+ "boost_margin": 0.04122,
+ "fall_up": 0.62199,
+ "late": 0.2507,
+ "lat": 0.42709,
+ "walker": "alpha_walking"
+}

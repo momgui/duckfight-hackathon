@@ -1,0 +1,17 @@
+gen 0 46.0s r=0.5 best=g0c15 fit=0.732 score=0.667 hold_wins=0/4 per={np.str_('vel_chase'): 1.0, np.str_('rookie_aggr'): 1.0, np.str_('rookie'): 1.0, 'alpha_chase~inert': 0.5, 'hold': 0.5}
+gen 1 61.7s r=1.0 best=g1c2 fit=0.614 score=0.583 hold_wins=0/4 per={np.str_('rookie_aggr'): 0.75, np.str_('alpha_chase'): 0.75, np.str_('make_default'): 0.75, 'alpha_chase~inert': 0.5, 'hold': 0.5}
+gen 2 45.9s r=0.5 best=g2c6 fit=0.705 score=0.639 hold_wins=0/4 per={np.str_('rookie'): 1.0, np.str_('vel_counter'): 0.5, np.str_('alpha_counter'): 0.75, 'rookie~inert': 1.0, 'hold': 0.38}
+gen 3 66.9s r=1.0 best=g3c10 fit=0.648 score=0.611 hold_wins=0/4 per={np.str_('make_default'): 0.75, np.str_('alpha_pressure'): 0.5, np.str_('pilot'): 0.75, 'vel_pressure~inert': 0.75, 'hold': 0.5}
+gen 4 50.9s r=0.5 best=g4c12 fit=0.731 score=0.667 hold_wins=0/4 per={np.str_('alpha_chase'): 1.0, np.str_('vel_pressure'): 1.0, np.str_('pilot'): 1.0, 'vel_pressure~inert': 0.5, 'hold': 0.5}
+gen 5 68.1s r=1.0 best=g5c1 fit=0.620 score=0.583 hold_wins=0/4 per={np.str_('rookie_aggr'): 0.75, np.str_('vel_chase'): 0.5, np.str_('alpha_pressure'): 1.0, 'vel_pressure~inert': 0.5, 'hold': 0.5}
+gen 6 55.9s r=0.5 best=g6c9 fit=0.738 score=0.667 hold_wins=0/4 per={np.str_('alpha_pressure'): 0.5, np.str_('alpha_counter'): 1.0, np.str_('make_default'): 1.0, 'rookie~inert': 0.75, 'hold': 0.5}
+gen 7 71.6s r=1.0 best=g7c2 fit=0.663 score=0.611 hold_wins=0/4 per={np.str_('alpha_pressure'): 0.75, np.str_('vel_pressure'): 0.75, np.str_('rookie_aggr'): 1.0, 'rookie~inert': 0.5, 'hold': 0.5}
+gen 8 56.6s r=0.5 best=g8c16 fit=0.794 score=0.722 hold_wins=0/4 per={np.str_('rookie'): 1.0, np.str_('make_default'): 1.0, np.str_('vel_chase'): 0.5, 'vel_pressure~inert': 1.0, 'hold': 0.5}
+gen 9 74.3s r=1.0 best=g9c16 fit=0.617 score=0.583 hold_wins=0/4 per={np.str_('alpha_counter'): 0.5, np.str_('make_default'): 0.5, np.str_('vel_chase'): 0.75, 'alpha_chase~inert': 0.75, 'hold': 0.5}
+gen 10 58.6s r=0.5 best=g10c18 fit=0.736 score=0.667 hold_wins=0/4 per={np.str_('vel_chase'): 1.0, np.str_('pilot'): 0.75, np.str_('rookie'): 0.75, 'vel_pressure~inert': 0.75, 'hold': 0.5}
+gen 11 74.5s r=1.0 best=g11c3 fit=0.554 score=0.528 hold_wins=0/4 per={np.str_('alpha_chase'): 0.5, np.str_('alpha_counter'): 0.75, np.str_('vel_chase'): 0.5, 'rookie~inert': 0.5, 'hold': 0.5}
+gen 12 61.2s r=0.5 best=g12c6 fit=0.725 score=0.667 hold_wins=0/4 per={np.str_('pilot'): 0.75, np.str_('alpha_pressure'): 0.75, np.str_('rookie_aggr'): 1.0, 'alpha_chase~inert': 0.75, 'hold': 0.5}
+gen 13 76.6s r=1.0 best=g13c1 fit=0.691 score=0.639 hold_wins=0/4 per={np.str_('vel_chase'): 0.75, np.str_('vel_pressure'): 0.75, np.str_('alpha_pressure'): 0.75, 'vel_pressure~inert': 0.75, 'hold': 0.5}
+gen 14 64.4s r=0.5 best=g14c3 fit=0.732 score=0.667 hold_wins=0/4 per={np.str_('vel_counter'): 0.75, np.str_('alpha_chase'): 1.0, np.str_('alpha_pressure'): 0.75, 'alpha_chase~inert': 0.75, 'hold': 0.5}
+gen 15 75.9s r=1.0 best=g15c5 fit=0.689 score=0.639 hold_wins=0/4 per={np.str_('rookie'): 0.75, np.str_('make_default'): 0.75, np.str_('pilot'): 0.75, 'vel_pressure~inert': 0.75, 'hold': 0.5}
+done

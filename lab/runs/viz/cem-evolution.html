@@ -1,0 +1,482 @@
+<title>DuckFight CEM Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab bench — the arena replay on the left, the evolution record (curve, opponents, genes) on the right. */
+:root {
+  --bg: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #1d2320;
+  --muted: #5d6762;
+  --line: #d9ddd7;
+  --mat: #2a3a35;          /* dohyo floor */
+  --ring: #f2c230;         /* yellow boundary line, as in the kit */
+  --apron: #e46a9a;        /* pink apron outside the ring */
+  --us: #1f7a5c;           /* our fighter */
+  --them: #b5452f;         /* opponent */
+  --accent: #1f7a5c;
+  --win: #1f7a5c; --draw: #8a7a2e; --loss: #b5452f;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121614; --panel: #1a201d; --ink: #e7ebe8; --muted: #9aa49f; --line: #2c3430;
+    --mat: #22302b; --us: #4cc59a; --them: #ee7a5f; --accent: #4cc59a;
+    --win: #4cc59a; --draw: #d2bf62; --loss: #ee7a5f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121614; --panel: #1a201d; --ink: #e7ebe8; --muted: #9aa49f; --line: #2c3430;
+  --mat: #22302b; --us: #4cc59a; --them: #ee7a5f; --accent: #4cc59a;
+  --win: #4cc59a; --draw: #d2bf62; --loss: #ee7a5f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.01em; margin: 0; line-height: 1.05; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+.tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.tabs button { font: 600 14px var(--font-body); color: var(--muted); background: none; border: 0; border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.eyebrow { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.arena-box { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--mat); }
+canvas { display: block; width: 100%; height: 100%; }
+.hud { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  font: 500 13px var(--font-mono); color: #f4f1e8; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.verdict { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 700 15px var(--font-display);
+  letter-spacing: 0.02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; white-space: nowrap; }
+.verdict[data-k="win"] { background: var(--win); color: #fff; }
+.verdict[data-k="loss"] { background: var(--loss); color: #fff; }
+.verdict[data-k="draw"] { background: var(--draw); color: #111; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 12px; }
+.controls label { font: 500 12px var(--font-mono); color: var(--muted); display: flex; align-items: center; gap: 6px; }
+button.act { font: 600 14px var(--font-body); background: var(--ink); color: var(--bg); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button.ghost { font: 600 14px var(--font-body); background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select { font: 500 13px var(--font-body); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
+.genrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.genrow input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.genlabel { font: 700 20px var(--font-display); min-width: 7ch; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.right { display: grid; gap: 16px; align-content: start; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .axis text, .chart text { fill: var(--muted); font: 11px var(--font-mono); }
+.stat { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; }
+.stat div { display: grid; }
+.stat b { font: 700 22px var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font: 500 11px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 5px 10px; align-items: center; font-size: 13px; margin-top: 8px; }
+.bars .name { color: var(--muted); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.bars .track { height: 10px; background: var(--line); border-radius: 5px; position: relative; overflow: hidden; }
+.bars .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 5px; transition: width .35s ease; }
+.bars .ghostmark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--muted); opacity: .7; transition: left .35s ease; }
+.bars .val { font: 500 12px var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; min-width: 4ch; }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 70ch; }
+.loading { padding: 40px 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .bars .fill, .bars .ghostmark { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Évolution de la recherche CEM</h1>
+      <p class="lede">Chaque génération, la méthode d'entropie croisée tire une population de réglages, garde les meilleurs et recentre sa recherche sur eux. Ici, le meilleur candidat de chaque génération rejoue le même combat : regarde-le progresser.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tab-standing" role="tab" aria-selected="true">Fighter debout</button>
+      <button id="tab-crawl" role="tab" aria-selected="false">Rampement couché</button>
+      <button id="tab-prone" role="tab" aria-selected="false">Robot couché</button>
+      <button id="tab-spin" role="tab" aria-selected="false">Rotation</button>
+      <button id="tab-pivot" role="tab" aria-selected="false">Pivot en combat</button>
+    </div>
+  </header>
+
+  <div id="loading" class="loading">Chargement des replays…</div>
+  <div id="app" class="grid" hidden>
+    <section class="card">
+      <div class="eyebrow" id="arena-caption">Arène</div>
+      <div class="arena-box" style="margin-top:8px">
+        <canvas id="arena"></canvas>
+        <div class="hud"><span id="hud-left"></span><span id="hud-right"></span></div>
+        <div class="verdict" id="verdict" hidden></div>
+      </div>
+      <div class="genrow">
+        <span class="genlabel" id="genlabel">Gén. 0</span>
+        <input type="range" id="gen" min="0" max="0" value="0" aria-label="Génération">
+      </div>
+      <div class="controls">
+        <button class="act" id="evolve">▶ Lecture de l'évolution</button>
+        <button class="ghost" id="play">Rejouer ce combat</button>
+        <label id="opp-wrap">Adversaire
+          <select id="opp"></select>
+        </label>
+        <label>Vitesse
+          <select id="speed"><option value="1">×1</option><option value="2">×2</option><option value="4" selected>×4</option><option value="8">×8</option></select>
+        </label>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <div class="right">
+      <section class="card chart">
+        <div class="eyebrow" id="chart-caption">Score par génération</div>
+        <div id="chart"></div>
+        <div class="legend" id="chart-legend"></div>
+      </section>
+      <section class="card">
+        <div class="eyebrow" id="stats-caption">Génération sélectionnée</div>
+        <div class="stat" id="stats"></div>
+        <div class="bars" id="perbars"></div>
+      </section>
+      <section class="card">
+        <div class="eyebrow" id="genes-caption">Réglages du meilleur candidat</div>
+        <p class="note" id="genes-note"></p>
+        <div class="bars" id="genes"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt = (x, d = 3) => (x == null ? "–" : Number(x).toFixed(d).replace(".", ","));
+  const OPP_LABEL = { rookie: "starter du kit", alpha_pressure: "alpha pressure", vel_counter: "velstand counter", hold: "hold (tombe seul)",
+    vel_pressure: "velstand pressure", vel_chase: "velstand chase", alpha_counter: "alpha counter", alpha_chase: "alpha chase",
+    pilot: "pilot", rookie_aggr: "starter agressif", make_default: "make default",
+    "rookie~inert": "starter, inerte une fois tombé", "alpha_chase~inert": "alpha chase, inerte une fois tombé",
+    "vel_pressure~inert": "velstand pressure, inerte une fois tombé" };
+  const GENE_LABEL = { k_push: "point de poussée", k_lead: "anticipation", k_side: "décalage latéral", m_danger: "marge de danger",
+    danger_rel: "danger relatif", esc_flank: "fuite de côté", g_yaw: "gain de rotation", yaw_max: "rotation max", a_turn: "angle de virage",
+    yaw_turn: "rotation mini en virage", speed: "vitesse", floor: "vitesse plancher", vx_turn: "vitesse en virage", boost: "boost",
+    boost_margin: "marge du boost", fall_up: "seuil « tombé »", late: "fin de combat", lat: "pas latéral",
+    a_th: "angle avant de pivoter", m_edge: "marge au bord", d_close: "distance « au contact »",
+    m_close: "marge au bord au contact", k_steer: "force de direction", crawl_amp: "amplitude du rampement",
+    crawl_freq: "fréquence du rampement", spin_amp: "amplitude du pivot", spin_freq: "fréquence du pivot" };
+  const GENE_LABEL_PRONE = { k_push: "viser derrière l'adversaire" };
+  const JOINTS = ["hanche G (lacet)", "hanche G (roulis)", "hanche G (tangage)", "genou G", "cheville G", "cou", "tête (tangage)",
+    "tête (lacet)", "tête (roulis)", "hanche D (lacet)", "hanche D (roulis)", "hanche D (tangage)", "genou D", "cheville D"];
+
+  let DATA = null, mode = "standing", gi = 0, opp = "rookie";
+  let frames = [], fi = 0, playing = false, evolving = false, lastT = 0, acc = 0, bout = null, holdUntil = 0;
+  const canvas = $("arena"), ctx = canvas.getContext("2d");
+
+  function sizeCanvas() {
+    const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function gens() { return DATA[mode].gens; }
+  function radius() { return DATA[mode].radius; }
+  const duel = () => mode !== "crawl" && mode !== "spin" && mode !== "pivot";
+  const spinLike = () => mode === "spin" || mode === "pivot";
+
+  function loadBout() {
+    const g = gens()[gi];
+    bout = duel() ? g.bouts[opp] : g.bout;
+    frames = bout ? bout.frames : [];
+    fi = 0; acc = 0;
+    $("verdict").hidden = true;
+  }
+
+  function verdictOf(b) {
+    if (mode === "crawl") return { k: "draw", t: `${fmt(gens()[gi].world * 100, 1)} cm/s en ligne droite` };
+    if (spinLike()) return { k: "win", t: `${fmt(spinTurns(frames.length - 1), 1)} tours pendant le pivot · ${fmt(gens()[gi].turns, 2)} tour/s` };
+    if (b.winner === 0) return { k: "win", t: b.reason === "ringout" ? `Victoire, sortie à ${fmt(b.elapsed, 1)} s` : "Victoire" };
+    if (b.winner === 1) return { k: "loss", t: `Défaite, sortie à ${fmt(b.elapsed, 1)} s` };
+    return { k: "draw", t: "Nul, temps écoulé (30 s)" };
+  }
+
+  // ---------- arena drawing
+  function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !DATA) return;
+    ctx.clearRect(0, 0, w, h);
+    const R = radius();
+    const view = duel() ? R * 1.32 : spinLike() ? 0.42 : R * 0.55;   // crawl: zoom on the start area
+    const cx0 = w / 2, cy0 = h / 2, s = (Math.min(w, h) / 2) / view;
+    let ox = 0, oy = 0;
+    if (!duel() && frames.length) { ox = frames[0][0]; oy = frames[0][1]; }
+    const X = (x) => cx0 + (x - ox) * s, Y = (y) => cy0 - (y - oy) * s;
+    // apron + ring
+    if (duel()) {
+      ctx.fillStyle = css("--apron"); ctx.globalAlpha = 0.35;
+      ctx.beginPath(); ctx.arc(X(0), Y(0), R * 1.31 * s, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = css("--mat"); ctx.beginPath(); ctx.arc(X(0), Y(0), R * s, 0, 2 * Math.PI); ctx.fill();
+      ctx.strokeStyle = css("--ring"); ctx.lineWidth = Math.max(2, 0.03 * s);
+      ctx.beginPath(); ctx.arc(X(0), Y(0), R * s, 0, 2 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(-R), Y(0)); ctx.lineTo(X(R), Y(0)); ctx.stroke();
+    } else {
+      // grid in 10 cm squares
+      ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 1;
+      for (let gx = Math.floor((ox - view) * 10) / 10; gx <= ox + view; gx += 0.1) { ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), h); ctx.stroke(); }
+      for (let gy = Math.floor((oy - view) * 10) / 10; gy <= oy + view; gy += 0.1) { ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(w, Y(gy)); ctx.stroke(); }
+      ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "11px " + css("--font-mono");
+      ctx.fillText(spinLike() ? "carreaux de 10 cm · gros plan" : "carreaux de 10 cm", 12, h - 12);
+    }
+    if (!frames.length) return;
+    const f = frames[Math.min(fi, frames.length - 1)];
+    const robots = duel() ? [0, 1] : [0];
+    const tail = duel() ? 75 : spinLike() ? 12 : 400;
+    for (const i of robots) {
+      const col = i === 0 ? css("--us") : css("--them");
+      // trail
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 2; ctx.beginPath();
+      for (let k = Math.max(0, fi - tail); k <= Math.min(fi, frames.length - 1); k++) {
+        const p = frames[k]; const x = X(p[4 * i]), y = Y(p[4 * i + 1]);
+        if (k === Math.max(0, fi - tail)) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+      // body: upright = disc, fallen = long capsule along the heading
+      const x = X(f[4 * i]), y = Y(f[4 * i + 1]), yaw = f[4 * i + 2], up = f[4 * i + 3];
+      const r0 = 0.055 * s;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-yaw);
+      ctx.fillStyle = col;
+      if (up > 0.5) {
+        ctx.beginPath(); ctx.arc(0, 0, r0, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(r0 * 1.45, 0); ctx.lineTo(r0 * 0.55, r0 * 0.45); ctx.lineTo(r0 * 0.55, -r0 * 0.45); ctx.fill();
+      } else {
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath(); ctx.ellipse(0, 0, r0 * 1.7, r0 * 0.7, 0, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.ellipse(0, 0, r0 * 1.7, r0 * 0.7, 0, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+    const t = (fi * 0.04).toFixed(1).replace(".", ",");
+    $("hud-left").textContent = `t = ${t} s`;
+    $("hud-right").textContent = duel() ? `rayon ${String(DATA[mode].radius).replace(".", ",")} m · graine ${DATA[mode].seed}`
+      : mode === "spin" ? `${fmt(spinTurns(fi), 1)} tours`
+      : mode === "pivot" ? `${fi * 0.04 < 3 ? "rampe" : fi * 0.04 < 7 ? "PIVOTE" : "rampe"} · ${fmt(spinTurns(fi), 1)} tours` : "robot seul, tombé exprès";
+  }
+
+  // cumulative turns of our trunk up to frame k (yaw unwrapped), cached per bout
+  let spinCache = null;
+  function spinTurns(k) {
+    if (!frames.length) return 0;
+    if (!spinCache || spinCache.f !== frames) {
+      const acc = [0]; let tot = 0;
+      for (let j = 1; j < frames.length; j++) {
+        let d = frames[j][2] - frames[j - 1][2];
+        d = ((d + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+        const tt = j * 0.04;
+        if (mode === "pivot" ? (tt >= 3 && tt < 7) : tt > 2) tot += d;   // spin tab: from 2 s; pivot tab: the 3-7 s pivot only
+        acc.push(tot);
+      }
+      spinCache = { f: frames, acc };
+    }
+    return Math.abs(spinCache.acc[Math.min(k, frames.length - 1)]) / (2 * Math.PI);
+  }
+
+  // ---------- playback loop (frames are 25 Hz)
+  function tick(t) {
+    if (!lastT) lastT = t;
+    const dt = Math.min(0.1, (t - lastT) / 1000); lastT = t;
+    if (holdUntil && t < holdUntil) { requestAnimationFrame(tick); return; }
+    if (holdUntil && t >= holdUntil) {
+      holdUntil = 0;
+      if (evolving) {
+        if (gi < gens().length - 1) { setGen(gi + 1); playing = true; }
+        else { evolving = false; $("evolve").textContent = "▶ Lecture de l'évolution"; }
+      }
+    }
+    if (playing && frames.length) {
+      acc += dt * 25 * Number($("speed").value);
+      const step = Math.floor(acc); acc -= step; fi += step;
+      if (fi >= frames.length - 1) {
+        fi = frames.length - 1; playing = false;
+        const v = verdictOf(bout); const el = $("verdict"); el.dataset.k = v.k; el.textContent = v.t; el.hidden = false;
+        holdUntil = t + (evolving ? 1100 : 0);
+      }
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- chart
+  function chart() {
+    const G = gens(), W = 560, H = 230, L = 44, Rp = 12, T = 12, B = 30;
+    const series = mode === "standing"
+      ? [{ k: "best_fit", c: css("--us"), n: "meilleur candidat (score de sélection)" },
+         { k: "mean_fit", c: css("--draw"), n: "moyenne des candidats retenus" },
+         { k: "pop_avg", c: css("--muted"), n: "moyenne de la population tirée" }]
+      : mode === "pivot"
+      ? [{ k: "best_fit", c: css("--us"), n: "meilleur pivot (tours/s utiles : même flanc, rampement intact)" },
+         { k: "mean_fit", c: css("--muted"), n: "moyenne de la population" }]
+      : mode === "spin"
+      ? [{ k: "best_fit", c: css("--us"), n: "meilleur rythme (tours par seconde, sur place)" },
+         { k: "mean_fit", c: css("--muted"), n: "moyenne de la population" }]
+      : mode === "prone"
+      ? [{ k: "best_fit", c: css("--us"), n: "meilleur candidat (score + bonus de poussée vers le bord)" },
+         { k: "best_score", c: css("--draw"), n: "son score en combat seul" }]
+      : [{ k: "best_fit", c: css("--us"), n: "meilleur rythme (m/s en ligne droite)" },
+         { k: "mean_fit", c: css("--muted"), n: "moyenne de la population" }];
+    let lo = Infinity, hi = -Infinity;
+    for (const s of series) for (const g of G) { const v = g[s.k]; if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+    if (mode === "standing") for (const g of G) if (g.validation != null) { lo = Math.min(lo, g.validation); hi = Math.max(hi, g.validation); }
+    lo = Math.min(0, lo); hi = hi + (hi - lo) * 0.08;
+    const n = Math.max(1, G.length - 1);
+    const x = (i) => L + (i / n) * (W - L - Rp), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    const ticks = 4; let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Score par génération">`;
+    for (let k = 0; k <= ticks; k++) {
+      const v = lo + (hi - lo) * k / ticks, yy = y(v);
+      svg += `<line x1="${L}" x2="${W - Rp}" y1="${yy}" y2="${yy}" stroke="${css("--line")}" stroke-width="1"/>`;
+      svg += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end">${fmt(v, 2)}</text>`;
+    }
+    const step = Math.max(1, Math.ceil(G.length / 10));
+    G.forEach((g, i) => { if (i % step === 0 || i === G.length - 1) svg += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${g.gen}</text>`; });
+    for (const s of series.slice().reverse()) {
+      const pts = G.map((g, i) => g[s.k] == null ? null : `${x(i)},${y(g[s.k])}`).filter(Boolean).join(" ");
+      svg += `<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="${s.k === "best_fit" ? 2.5 : 1.5}" stroke-linejoin="round"/>`;
+    }
+    if (mode === "standing") G.forEach((g, i) => { if (g.validation != null) svg += `<rect x="${x(i) - 4}" y="${y(g.validation) - 4}" width="8" height="8" fill="${css("--ink")}" transform="rotate(45 ${x(i)} ${y(g.validation)})"/>`; });
+    svg += `<line x1="${x(gi)}" x2="${x(gi)}" y1="${T}" y2="${H - B}" stroke="${css("--ink")}" stroke-width="1" stroke-dasharray="3 3"/>`;
+    svg += `<circle cx="${x(gi)}" cy="${y(G[gi].best_fit)}" r="5" fill="${css("--us")}" stroke="${css("--panel")}" stroke-width="2"/>`;
+    // click targets
+    G.forEach((g, i) => { svg += `<rect data-i="${i}" x="${x(i) - (W - L) / n / 2}" y="${T}" width="${(W - L) / n}" height="${H - T - B}" fill="transparent" style="cursor:pointer"/>`; });
+    svg += `</svg>`;
+    $("chart").innerHTML = svg;
+    $("chart").querySelectorAll("rect[data-i]").forEach((r) => r.addEventListener("click", () => { stopEvolve(); setGen(Number(r.dataset.i)); playing = true; }));
+    let leg = series.map((s) => `<span><span class="dot" style="background:${s.c}"></span>${s.n}</span>`).join("");
+    if (mode === "standing") leg += `<span><span class="dot" style="background:${css("--ink")};border-radius:2px;transform:rotate(45deg)"></span>validation sur graines jamais vues</span>`;
+    $("chart-legend").innerHTML = leg;
+    $("chart-caption").textContent = mode === "standing" ? "Score par génération · recherche v1, 20 générations"
+      : mode === "prone" ? `Score par génération · robot couché symétrique, ${gens().length} générations`
+      : mode === "spin" ? `Vitesse de rotation par génération · ${gens().length} générations, départ du spin à 0,51 tour/s`
+      : mode === "pivot" ? `Pivot depuis la position du rampement · ${gens().length} générations, départ à 0,11 tour/s` : "Vitesse en ligne droite par génération";
+  }
+
+  // ---------- side panels
+  function panels() {
+    const G = gens(), g = G[gi], prev = G[Math.max(0, gi - 1)];
+    if (duel()) {
+      $("stats").innerHTML = mode === "prone" ? `
+        <div><b>${fmt(g.best_score, 2)}</b><span>score du meilleur</span></div>
+        <div><b>${fmt(g.best_fit, 2)}</b><span>avec bonus de poussée</span></div>
+        <div><b>${String(g.radius).replace(".", ",")} m</b><span>rayon de cette génération</span></div>` : `
+        <div><b>${fmt(g.best_score, 2)}</b><span>score du meilleur</span></div>
+        <div><b>${g.validation == null ? "–" : fmt(g.validation, 2)}</b><span>validation</span></div>
+        <div><b>${String(g.radius).replace(".", ",")} m</b><span>rayon de cette génération</span></div>`;
+      $("stats-caption").textContent = mode === "prone"
+        ? `Génération ${g.gen} · score du meilleur contre les adversaires tirés au sort pour cette génération (1 = gagne tout, 0,5 = nuls)`
+        : `Génération ${g.gen} · score du meilleur par adversaire (1 = gagne tout, 0,5 = nuls)`;
+      $("perbars").innerHTML = Object.entries(g.per_opp).filter(([o]) => prev.per_opp[o] != null || true).map(([o, v]) =>
+        `<span class="name">${OPP_LABEL[o] || o}</span><span class="track"><span class="fill" style="width:${v * 100}%"></span><span class="ghostmark" style="left:calc(${(prev.per_opp[o] ?? v) * 100}% - 1px)"></span></span><span class="val">${fmt(v, 2)}</span>`).join("");
+      const B = DATA[mode].bounds;
+      $("genes-caption").textContent = "Réglages du meilleur candidat";
+      $("genes-note").textContent = "Chaque barre place le réglage entre les bornes de la recherche. Le trait gris marque la génération précédente.";
+      $("genes").innerHTML = Object.entries(g.params).map(([k, v]) => {
+        const [a, b] = B[k], f = (z) => Math.max(0, Math.min(1, (z - a) / (b - a)));
+        const lab = (mode === "prone" && GENE_LABEL_PRONE[k]) || GENE_LABEL[k] || k;
+        return `<span class="name">${lab}</span><span class="track"><span class="fill" style="width:${f(v) * 100}%"></span><span class="ghostmark" style="left:calc(${f(prev.params[k]) * 100}% - 1px)"></span></span><span class="val">${fmt(v, 2)}</span>`;
+      }).join("");
+    } else if (mode === "pivot") {
+      $("stats").innerHTML = `
+        <div><b>${fmt(g.turns, 2)}</b><span>tours/s pendant le pivot</span></div>
+        <div><b>${fmt(g.same * 100, 0)} %</b><span>du temps sur le même flanc</span></div>
+        <div><b>${fmt(g.crawl_ratio * 100, 0)} %</b><span>vitesse du rampement après</span></div>
+        <div><b>${fmt(g.freq, 2)} Hz</b><span>fréquence du rythme</span></div>`;
+      $("stats-caption").textContent = `Génération ${g.gen} · le robot rampe 3 s, pivote 4 s, puis rampe 2 s : la situation réelle d'un combat`;
+      $("perbars").innerHTML = "";
+      $("genes-caption").textContent = "Le rythme du pivot";
+      $("genes-note").textContent = "Amplitude de chaque articulation (en radians, 1,4 au plus). Le trait gris marque la génération précédente.";
+      $("genes").innerHTML = g.amp.map((v, j) => `<span class="name">${JOINTS[j]}</span><span class="track"><span class="fill" style="width:${v / 1.4 * 100}%"></span><span class="ghostmark" style="left:calc(${prev.amp[j] / 1.4 * 100}% - 1px)"></span></span><span class="val">${fmt(v, 2)}</span>`).join("");
+    } else if (mode === "spin") {
+      $("stats").innerHTML = `
+        <div><b>${fmt(g.turns, 2)}</b><span>tours par seconde</span></div>
+        <div><b>${fmt(g.turns * 360, 0)}°</b><span>par seconde</span></div>
+        <div><b>${fmt(g.world * 100, 1)}</b><span>cm/s de dérive</span></div>
+        <div><b>${fmt(g.freq, 2)} Hz</b><span>fréquence du rythme</span></div>`;
+      $("stats-caption").textContent = `Génération ${g.gen} · le robot couché pivote sur place ; son miroir tourne aussi vite dans l'autre sens`;
+      $("perbars").innerHTML = "";
+      $("genes-caption").textContent = "Le rythme de rotation";
+      $("genes-note").textContent = "Amplitude de chaque articulation (en radians, 1,4 au plus). Le trait gris marque la génération précédente.";
+      $("genes").innerHTML = g.amp.map((v, j) => `<span class="name">${JOINTS[j]}</span><span class="track"><span class="fill" style="width:${v / 1.4 * 100}%"></span><span class="ghostmark" style="left:calc(${prev.amp[j] / 1.4 * 100}% - 1px)"></span></span><span class="val">${fmt(v, 2)}</span>`).join("");
+    } else {
+      $("stats").innerHTML = `
+        <div><b>${fmt(g.world * 100, 1)}</b><span>cm/s en ligne droite</span></div>
+        <div><b>${fmt(g.turns, 2)}</b><span>tours/s (dérive)</span></div>
+        <div><b>${fmt(g.freq, 2)} Hz</b><span>fréquence du rythme</span></div>`;
+      $("stats-caption").textContent = `Génération ${g.gen} · le robot tombe exprès puis bouge ses 14 articulations en rythme`;
+      $("perbars").innerHTML = "";
+      $("genes-caption").textContent = "Le rythme";
+      $("genes-note").textContent = "Le rampement est une oscillation sur les 14 articulations : la recherche règle l'amplitude, le décalage et la phase de chacune, plus une fréquence commune. Ici, l'amplitude de chaque articulation (en radians, sur 1,4 au plus).";
+      $("genes").innerHTML = g.amp ? g.amp.map((v, j) => `<span class="name">${JOINTS[j]}</span><span class="track"><span class="fill" style="width:${v / 1.4 * 100}%"></span></span><span class="val">${fmt(v, 2)}</span>`).join("") : "";
+    }
+  }
+
+  function setGen(i) {
+    gi = Math.max(0, Math.min(gens().length - 1, i));
+    $("gen").value = gi; $("genlabel").textContent = `Gén. ${gens()[gi].gen}`;
+    loadBout(); chart(); panels(); draw();
+  }
+
+  function setMode(m) {
+    stopEvolve(); mode = m; playing = false;
+    $("tab-standing").setAttribute("aria-selected", m === "standing"); $("tab-crawl").setAttribute("aria-selected", m === "crawl");
+    $("tab-prone").setAttribute("aria-selected", m === "prone");
+    $("tab-spin").setAttribute("aria-selected", m === "spin");
+    $("tab-pivot").setAttribute("aria-selected", m === "pivot");
+    $("opp-wrap").hidden = m === "crawl" || m === "spin" || m === "pivot";
+    if (m !== "crawl" && m !== "spin" && m !== "pivot") {
+      const os = DATA[m].opps; if (!os.includes(opp)) opp = os[0];
+      $("opp").innerHTML = os.map((o) => `<option value="${o}"${o === opp ? " selected" : ""}>${OPP_LABEL[o] || o}</option>`).join("");
+    }
+    $("gen").max = gens().length - 1;
+    $("arena-caption").textContent = m === "standing" ? "Replay du meilleur candidat, vu de dessus"
+      : m === "prone" ? "Replay du meilleur robot couché de la génération, vu de dessus"
+      : m === "spin" ? "Replay du meilleur rythme de rotation, vu de dessus en gros plan"
+      : m === "pivot" ? "Replay : rampe, pivote, rampe, vu de dessus en gros plan" : "Replay du meilleur rythme de rampement, vu de dessus";
+    $("legend").innerHTML = (m === "spin" || m === "pivot")
+      ? `<span><span class="dot" style="background:${css("--us")}"></span>notre robot couché</span><span>l'ellipse tourne avec le tronc ; compteur de tours en haut à droite</span>`
+      : m !== "crawl"
+      ? `<span><span class="dot" style="background:${css("--us")}"></span>notre fighter</span><span><span class="dot" style="background:${css("--them")}"></span>adversaire</span><span>ellipse pointillée = robot au sol</span>`
+      : `<span><span class="dot" style="background:${css("--us")}"></span>notre robot couché</span><span>trait = trajectoire du tronc</span>`;
+    setGen(m === "standing" ? 0 : 0);
+  }
+
+  function stopEvolve() { evolving = false; holdUntil = 0; $("evolve").textContent = "▶ Lecture de l'évolution"; }
+
+  function wire() {
+    $("tab-standing").onclick = () => setMode("standing");
+    $("tab-crawl").onclick = () => setMode("crawl");
+    $("tab-prone").onclick = () => setMode("prone");
+    $("tab-spin").onclick = () => setMode("spin");
+    $("tab-pivot").onclick = () => setMode("pivot");
+    $("gen").oninput = (e) => { stopEvolve(); setGen(Number(e.target.value)); playing = true; };
+    $("opp").onchange = (e) => { opp = e.target.value; loadBout(); playing = true; };
+    $("play").onclick = () => { stopEvolve(); loadBout(); playing = true; };
+    $("evolve").onclick = () => {
+      if (evolving) { stopEvolve(); playing = false; return; }
+      evolving = true; $("evolve").textContent = "❚❚ Pause"; setGen(0); playing = true;
+    };
+    window.addEventListener("resize", sizeCanvas);
+    if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { chart(); panels(); draw(); });
+  }
+
+  fetch("cem_data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    DATA = d;
+    if (!DATA.crawl || !DATA.crawl.gens.length) $("tab-crawl").hidden = true;
+    if (!DATA.prone || !DATA.prone.gens.length) $("tab-prone").hidden = true;
+    if (!DATA.spin || !DATA.spin.gens.length) $("tab-spin").hidden = true;
+    if (!DATA.pivot || !DATA.pivot.gens.length) $("tab-pivot").hidden = true;
+    $("loading").hidden = true; $("app").hidden = false;
+    wire(); setMode("standing"); sizeCanvas();
+    fi = 0; draw();
+    requestAnimationFrame(tick);
+  }).catch((e) => { $("loading").textContent = "Les replays n'ont pas pu être chargés (" + e.message + "). Republie la page avec cem_data.json à côté."; });
+})();
+</script>

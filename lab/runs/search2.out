@@ -1,0 +1,6 @@
+gen 0 1055.7s best=0.491 archive_top=g0c12 mean=0.515 n=100 lcb=0.465 pA=0.37
+gen 1 2041.2s best=0.536 archive_top=g1c15 mean=0.485 n=100 lcb=0.435 pA=0.29
+gen 2 1151.6s best=0.545 archive_top=g2c15 mean=0.545 n=100 lcb=0.495 pA=0.17
+gen 3 1114.4s best=0.536 archive_top=g2c15 mean=0.538 n=144 lcb=0.497 pA=0.10
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

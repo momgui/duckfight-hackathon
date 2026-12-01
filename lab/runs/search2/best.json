@@ -1,0 +1,33 @@
+{
+ "id": "g2c15",
+ "params": {
+  "d_push": 0.29672,
+  "d_stage": 0.20476,
+  "k_detour": 0.33272,
+  "blend_thr": 0.27824,
+  "blend_sharp": 4.69926,
+  "tau_max": 0.55183,
+  "k_rear": 0.17323,
+  "m_danger": 0.17033,
+  "danger_rel": 0.09052,
+  "c_close": 0.22997,
+  "matador": 0.5283,
+  "g_yaw": 0.5,
+  "yaw_max": 1.99783,
+  "a_turn": 0.4,
+  "yaw_turn": 1.46344,
+  "speed": 0.38145,
+  "vx_min": 0.25483,
+  "floor": 0.72739,
+  "vx_turn": 0.0,
+  "boost": 0.10448,
+  "boost_margin": 0.12051,
+  "fall_up": -0.16282,
+  "late": 0.09482,
+  "lat": 0.43398,
+  "walker": "velstand",
+  "family": "hunter2"
+ },
+ "mean": 0.5381944444444444,
+ "n": 144
+}

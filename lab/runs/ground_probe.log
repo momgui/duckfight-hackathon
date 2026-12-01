@@ -1,0 +1,16 @@
+kinematics vs a lying hold, r=1.0 (travel = max distance from start, turns = net trunk rotations)
+  hold(kit)   {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 0.132, 'turns': 0.0, 'up_end': 0.15, 'fell_at': 1.1}
+  zeros       {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 0.132, 'turns': 0.0, 'up_end': 0.15, 'fell_at': 1.1}
+  kick        {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 0.121, 'turns': -18.5, 'up_end': -0.15, 'fell_at': 0.56}
+  spin        {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 1.045, 'turns': -0.22, 'up_end': 0.18, 'fell_at': 0.8}
+  flail       {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 0.212, 'turns': 0.86, 'up_end': 0.08, 'fell_at': 0.66}
+  slowsweep   {'verdict': "Verdict(winner=None, reason='timeout')", 'elapsed': 30.0, 'travel_max': 0.382, 'turns': -1.68, 'up_end': 0.01, 'fell_at': 0.68}
+1872 bouts
+
+pattern     vel_pressu vel_counte  vel_chase alpha_pres alpha_coun alpha_chas       hold     rookie      pilot rookie_agg make_defau hunter-sta hunter-g19   total W/D/L
+hold(kit)      0/24/0     0/24/0     0/24/0    10/14/0     5/19/0     9/15/0     0/24/0     9/15/0    10/14/0     0/24/0     7/17/0     0/24/0     5/19/0    55/257/0
+zeros          0/24/0     0/24/0     0/24/0    10/14/0     5/19/0     9/15/0     0/24/0     9/15/0    10/14/0     0/24/0     7/17/0     0/24/0     5/19/0    55/257/0
+kick           4/17/3     1/16/7     3/15/6     9/15/0     8/16/0     9/15/0     0/24/0    10/14/0    10/14/0     8/15/1    11/13/0     0/24/0     9/15/0    82/213/17
+spin           0/18/6     0/13/11    1/16/7     4/14/6     3/18/3     2/21/1     1/15/8     6/17/1     5/15/4     1/20/3     2/20/2     0/12/12    5/15/4    30/214/68
+flail          2/22/0     0/24/0     2/22/0     9/15/0    10/14/0    10/14/0     0/24/0     9/15/0     8/16/0     1/23/0     8/16/0     0/24/0    10/14/0    69/243/0
+slowsweep     10/ 8/6     1/12/11    5/11/8    11/11/2     3/ 9/12    5/ 9/10    0/12/12   11/ 8/5    11/10/3    12/ 7/5     9/13/2     0/12/12    8/14/2    86/136/90

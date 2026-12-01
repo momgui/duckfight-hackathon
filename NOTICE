@@ -1,0 +1,7 @@
+DuckFight Hackathon lab
+Copyright 2026 the duckfight-hackathon authors
+
+This repository contains ONNX files (lab/submissions, lab/baselines, lab/opponents) that embed the
+walking policy networks distributed with the DuckFightClub sumo kit
+(https://github.com/picsoung/duckfight-sumo), licensed under the Apache License, Version 2.0.
+The kit itself is not included; clone it next to lab/ as duckfight-sumo/ to run the code.

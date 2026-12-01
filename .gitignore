@@ -1,0 +1,12 @@
+# third-party kit: clone it separately (see README)
+duckfight-sumo/
+# local only
+transfer/
+.claude/
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+# regenerable model cache (about 1 GB)
+lab/cache/

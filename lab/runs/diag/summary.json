@@ -1,0 +1,217 @@
+{
+ "prone": {
+  "n": 256,
+  "W": 130,
+  "D": 94,
+  "L": 32,
+  "per_opp": {
+   "vel_pressure": [
+    10,
+    3,
+    3
+   ],
+   "vel_counter": [
+    9,
+    4,
+    3
+   ],
+   "vel_chase": [
+    9,
+    2,
+    5
+   ],
+   "alpha_pressure": [
+    11,
+    3,
+    2
+   ],
+   "alpha_counter": [
+    10,
+    4,
+    2
+   ],
+   "alpha_chase": [
+    12,
+    3,
+    1
+   ],
+   "hold": [
+    0,
+    16,
+    0
+   ],
+   "rookie": [
+    7,
+    5,
+    4
+   ],
+   "pilot": [
+    12,
+    3,
+    1
+   ],
+   "rookie_aggr": [
+    13,
+    1,
+    2
+   ],
+   "make_default": [
+    12,
+    4,
+    0
+   ],
+   "hunter-stand": [
+    5,
+    11,
+    0
+   ],
+   "hunter-g19c0": [
+    14,
+    0,
+    2
+   ],
+   "rookie~inert": [
+    1,
+    12,
+    3
+   ],
+   "alpha_chase~inert": [
+    2,
+    13,
+    1
+   ],
+   "vel_pressure~inert": [
+    3,
+    10,
+    3
+   ]
+  },
+  "loss_causes": {
+   "poussé": 32
+  },
+  "draw_classes": {
+   "adversaire au sol, rapproché du bord sans sortir": 60,
+   "adversaire debout, poussé au bord sans sortir": 6,
+   "adversaire au sol, pas rapproché du bord": 20,
+   "adversaire debout, contact sans le pousser au bord": 8
+  },
+  "modes": {
+   "V": {
+    "pivote": "41 %",
+    "fuit_bord": "38 %",
+    "pivote_bord": "13 %",
+    "rampe": "8 %"
+   },
+   "N": {
+    "pivote": "49 %",
+    "fuit_bord": "22 %",
+    "rampe": "17 %",
+    "pivote_bord": "12 %"
+   },
+   "D": {
+    "pivote": "35 %",
+    "fuit_bord": "35 %",
+    "pivote_bord": "23 %",
+    "rampe": "7 %"
+   }
+  }
+ },
+ "stand": {
+  "n": 256,
+  "W": 151,
+  "D": 91,
+  "L": 14,
+  "per_opp": {
+   "vel_pressure": [
+    8,
+    8,
+    0
+   ],
+   "vel_counter": [
+    15,
+    0,
+    1
+   ],
+   "vel_chase": [
+    16,
+    0,
+    0
+   ],
+   "alpha_pressure": [
+    8,
+    5,
+    3
+   ],
+   "alpha_counter": [
+    16,
+    0,
+    0
+   ],
+   "alpha_chase": [
+    15,
+    1,
+    0
+   ],
+   "hold": [
+    0,
+    16,
+    0
+   ],
+   "rookie": [
+    9,
+    7,
+    0
+   ],
+   "pilot": [
+    9,
+    6,
+    1
+   ],
+   "rookie_aggr": [
+    10,
+    2,
+    4
+   ],
+   "make_default": [
+    11,
+    2,
+    3
+   ],
+   "hunter-stand": [
+    1,
+    14,
+    1
+   ],
+   "hunter-g19c0": [
+    2,
+    13,
+    1
+   ],
+   "rookie~inert": [
+    8,
+    8,
+    0
+   ],
+   "alpha_chase~inert": [
+    15,
+    1,
+    0
+   ],
+   "vel_pressure~inert": [
+    8,
+    8,
+    0
+   ]
+  },
+  "loss_causes": {
+   "poussé": 9,
+   "sorti seul": 5
+  },
+  "draw_classes": {
+   "adversaire debout, poussé au bord sans sortir": 26,
+   "adversaire debout, contact sans le pousser au bord": 29,
+   "adversaire au sol, pas rapproché du bord": 29,
+   "adversaire au sol, rapproché du bord sans sortir": 7
+  }
+ }
+}

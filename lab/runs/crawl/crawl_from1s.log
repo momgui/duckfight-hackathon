@@ -1,0 +1,15 @@
+crawl gen 0 7.8s best=0.1666 (body 0.167 m/s, world 0.168, turns +0.009/s) mean=0.0698
+crawl gen 1 7.5s best=0.2146 (body 0.274 m/s, world 0.277, turns -0.082/s) mean=0.0864
+crawl gen 2 7.8s best=0.2472 (body 0.225 m/s, world 0.255, turns +0.022/s) mean=0.1198
+crawl gen 3 8.0s best=0.2447 (body 0.239 m/s, world 0.254, turns +0.010/s) mean=0.1586
+crawl gen 4 8.0s best=0.2847 (body 0.290 m/s, world 0.317, turns -0.059/s) mean=0.1932
+crawl gen 5 8.2s best=0.3137 (body 0.292 m/s, world 0.312, turns +0.004/s) mean=0.2071
+crawl gen 6 8.2s best=0.3252 (body 0.303 m/s, world 0.328, turns +0.012/s) mean=0.2250
+crawl gen 7 8.3s best=0.3639 (body 0.344 m/s, world 0.370, turns -0.017/s) mean=0.2726
+crawl gen 8 8.2s best=0.3701 (body 0.351 m/s, world 0.371, turns -0.017/s) mean=0.2833
+crawl gen 9 8.6s best=0.3710 (body 0.347 m/s, world 0.373, turns +0.001/s) mean=0.3133
+crawl gen 10 8.7s best=0.3714 (body 0.348 m/s, world 0.371, turns -0.005/s) mean=0.3070
+crawl gen 11 8.7s best=0.3715 (body 0.342 m/s, world 0.361, turns -0.012/s) mean=0.3156
+crawl gen 12 8.5s best=0.3757 (body 0.356 m/s, world 0.385, turns -0.022/s) mean=0.3233
+crawl gen 13 8.5s best=0.3804 (body 0.350 m/s, world 0.376, turns +0.007/s) mean=0.3266
+crawl gen 14 8.7s best=0.3831 (body 0.359 m/s, world 0.387, turns -0.018/s) mean=0.3314
