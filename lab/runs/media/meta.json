@@ -57,6 +57,13 @@
  ],
  "clips": [
   {
+   "gen": "base",
+   "speed_cm_s": 7.7,
+   "file": "genbase.npy",
+   "frames": 100,
+   "travel_m": 0.24
+  },
+  {
    "gen": 0,
    "speed_cm_s": 31.3,
    "file": "gen0.npy",
@@ -64,18 +71,11 @@
    "travel_m": 1.61
   },
   {
-   "gen": 10,
-   "speed_cm_s": 45.3,
-   "file": "gen10.npy",
+   "gen": 15,
+   "speed_cm_s": 46.6,
+   "file": "gen15.npy",
    "frames": 100,
-   "travel_m": 2.16
-  },
-  {
-   "gen": 30,
-   "speed_cm_s": 46.9,
-   "file": "gen30.npy",
-   "frames": 100,
-   "travel_m": 2.18
+   "travel_m": 2.08
   },
   {
    "gen": 50,
@@ -84,5 +84,9 @@
    "frames": 100,
    "travel_m": 2.27
   }
- ]
+ ],
+ "base": {
+  "score": 0.05591433537131421,
+  "speed_cm_s": 7.7
+ }
 }

@@ -80,9 +80,13 @@ def render_clip(gait, seed=21000, fixed=None):
 
 def main():
     log = [json.loads(x) for x in open(LAB / "runs/forward_drill/log_real.jsonl")]
-    picks = [0, 10, 30, len(log) - 1]
-    meta = {"fps": FPS, "w": W, "h": H, "curve": [r["best_fit"] for r in log], "clips": []}
-    trajs = [trajectory(log[gi]["gait"]) for gi in picks]
+    picks = ["base", 0, 15, len(log) - 1]
+    base_gait = json.loads((LAB / "runs/crawl/crawl_g12c15.json").read_text())["gait"]  # crawl before speed optimisation
+    base_score, base_res = FD.evaluate(base_gait)
+    gaits = {gi: (base_gait if gi == "base" else log[gi]["gait"]) for gi in picks}
+    meta = {"fps": FPS, "w": W, "h": H, "curve": [r["best_fit"] for r in log], "clips": [],
+            "base": {"score": base_score, "speed_cm_s": round(float(np.mean([r["forward"] for r in base_res])) * 100, 1)}}
+    trajs = [trajectory(gaits[gi]) for gi in picks]
     allp = np.concatenate(trajs)
     lo, hi = allp.min(0), allp.max(0)
     centre = (lo + hi) / 2
@@ -91,10 +95,10 @@ def main():
     fixed = {"lookat": np.array([centre[0], centre[1], 0.0]), "distance": 0.45 + 0.95 * span,
              "azimuth": float(np.degrees(np.arctan2(d[1], d[0]))) + 90.0}  # travel goes left to right
     for gi in picks:
-        row = log[gi]
-        frames, dist = render_clip(row["gait"], fixed=fixed)
+        frames, dist = render_clip(gaits[gi], fixed=fixed)
         np.save(OUT / f"gen{gi}.npy", frames)
-        fw = float(np.mean([r["forward"] for r in row["best"]]))
+        fw = (float(np.mean([r["forward"] for r in base_res])) if gi == "base"
+              else float(np.mean([r["forward"] for r in log[gi]["best"]])))
         meta["clips"].append({"gen": gi, "speed_cm_s": round(fw * 100, 1), "file": f"gen{gi}.npy", "frames": len(frames),
                               "travel_m": round(dist, 2)})
         print(f"gen {gi}: {len(frames)} images, vitesse en ligne droite {fw*100:.1f} cm/s, déplacement total {dist:.2f} m", flush=True)

@@ -50,7 +50,8 @@ def main():
                 font=font(13), fill=MUTED)
         for k, (c, f) in enumerate(clips):
             tile = Image.fromarray(f[i])
-            label(tile, f"Generation {c['gen']}", f"{c['speed_cm_s']:.0f} cm/s straight ahead")
+            title = "Base bot (before optimisation)" if c["gen"] == "base" else f"Generation {c['gen']}"
+            label(tile, title, f"{c['speed_cm_s']:.0f} cm/s straight ahead")
             canvas.paste(tile, ((k % 2) * w, head + (k // 2) * h))
         frames.append(canvas.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
     out = DST / "crawl_evolution.gif"
@@ -72,9 +73,16 @@ def main():
         d.text((X(i) - 6, H - B + 8), f"{i}", font=font(13), fill=MUTED)
     d.text((W // 2 - 40, H - 22), "generation", font=font(13), fill=MUTED)
     d.text((8, 10), "Crawl speed straight ahead (cm/s, penalties included) per generation", font=font(16, True), fill=INK)
+    if "base" in meta:
+        yb = Y(meta["base"]["speed_cm_s"])
+        for x0 in range(L, W - R, 14):
+            d.line([x0, yb, min(x0 + 7, W - R), yb], fill=(181, 69, 47), width=2)
+        d.text((L + 6, yb - 20), f"base bot: {meta['base']['speed_cm_s']:.0f} cm/s", font=font(13, True), fill=(181, 69, 47))
     pts = [(X(i), Y(v)) for i, v in enumerate(curve)]
     d.line(pts, fill=ACCENT, width=3)
     for c in meta["clips"]:
+        if c["gen"] == "base":
+            continue
         x, y = X(c["gen"]), Y(curve[c["gen"]])
         d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=ACCENT, outline=(255, 255, 255), width=2)
         d.text((x - 14, y - 26), f"{curve[c['gen']]:.0f}", font=font(13, True), fill=INK)
