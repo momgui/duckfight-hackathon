@@ -10,3 +10,4 @@ __pycache__/
 *.tmp
 # regenerable model cache (about 1 GB)
 lab/cache/
+lab/runs/media/*.npy

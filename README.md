@@ -30,6 +30,16 @@ Built together, during the whole day, by **Guillaume Mombellet** and **Eduardo C
 4. **Steering from gravity.** Lying down, the robot's usual forward axis means nothing; the crawl direction is recomputed from gravity as seen by the robot (observations 3 to 5).
 5. **Switch gaits on the situation.** Angle to the target, margin to the edge and distance to the opponent decide between crawl, pivot and push (push below 0.40 m for the winner).
 
+## Evolution in motion
+
+Speed search with the cross-entropy method (`lab/forward_drill.py`), in real fight conditions: each trial replays the true first second of a bout (the duck falls into its fight pose), then the candidate crawl runs on its own. Below, the best crawl of generations 0, 10, 30 and 50, filmed from the same fixed camera (referee off in this drill, so the duck keeps crawling past the ring; the other lying robot is the kit's `hold`).
+
+![Best crawl of generations 0, 10, 30 and 50](docs/media/crawl_evolution.gif)
+
+![Crawl speed per generation](docs/media/crawl_speed_curve.png)
+
+Regenerate: `lab/render_evolution.py` (MuJoCo offscreen rendering, kit environment) then `python3 lab/make_gifs.py` (Pillow).
+
 ## How we chose (and what we learned)
 
 - **We never trusted training scores.** Candidates were compared with the kit's official evaluator, on seeds never used in training, from both starting sides. The final fighter beat our Round-1 fighter 8–4, our best standing fighter 12–2 and the kit baselines (10–3, 8–4).

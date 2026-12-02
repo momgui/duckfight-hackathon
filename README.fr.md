@@ -72,6 +72,14 @@ Une fois l'erreur d'horloge corrigée (durée d'essai toujours à 30 s), les tro
 
 Assemblé tel quel, le nouveau robot sort plus de robots au sol mais sort souvent lui-même du cercle (0,547 sur 96 combats à 0,5 m). Après 21 générations de réoptimisation du pilotage à 0,5 m (`prone_search.py --sym --levers --push-levers --radius 0.5`), il passe à 0,677, avec 11 défaites au lieu de 37. Il reste derrière le vainqueur du tournoi (0,766 sur les mêmes combats). Résultats dans `lab/runs/forward_drill/`, `lab/runs/spin_drill/`, `lab/runs/push_clock/` et `lab/runs/prone8_new/`.
 
+## L'évolution en images
+
+Recherche de vitesse par méthode d'entropie croisée (`lab/forward_drill.py`), dans les vraies conditions de combat : chaque essai rejoue la vraie première seconde d'un combat (le canard tombe dans sa position de combat), puis le rampement candidat seul. Ci-dessous, le meilleur rampement des générations 0, 10, 30 et 50, filmé par la même caméra fixe (arbitre désactivé dans cet exercice, d'où le canard qui sort du ring ; l'autre robot couché est le `hold` du kit).
+
+![Meilleur rampement des générations 0, 10, 30 et 50](docs/media/crawl_evolution.gif)
+
+![Vitesse de rampement par génération](docs/media/crawl_speed_curve.png)
+
 ## Reproduire
 
 ```bash
