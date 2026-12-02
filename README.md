@@ -20,7 +20,7 @@ Winners announced by the organizer: [LinkedIn post](https://www.linkedin.com/pos
 
 ## Team
 
-Built together, during the whole day, by **Guillaume Mombellet** and **Eduardo Cobos Fernandez**.
+Built together, during the whole day, by Guillaume Mombellet (@momgui) and Eduardo Cobos Fernandez (@educob23).
 
 ## How the winner works
 
