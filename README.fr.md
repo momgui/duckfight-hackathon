@@ -19,9 +19,9 @@ Le tournoi oppose deux canards bipèdes simulés (MuJoCo) dans un ring circulair
 
 Notre fighter gagnant, [`lab/submissions/prone-pc2-push.onnx`](lab/submissions/prone-pc2-push.onnx), ne marche pas : **il se jette au sol dès le départ et se bat couché**. Il rampe, pivote et pousse avec des rythmes d'articulations appris par recherche évolutionnaire.
 
-![Moments forts : notre canard couché en action](docs/media/highlights.gif)
+![Moments forts : notre canard couché dans le visualiseur officiel DuckFightClub](docs/media/app_highlights.gif)
 
-*Quatre moments tirés de vrais combats du vainqueur, dans les conditions du tournoi (ring de 0,5 m, 30 s), rendus en 3D avec MuJoCo : le piège, la poussée d'un robot tombé, contre le starter du kit, contre notre propre champion debout.*
+*Trois vrais combats du vainqueur (`prone-pc2-push`) contre `pilot`, dans les conditions du tournoi (ring de 0,5 m, 30 s), enregistrés depuis le visualiseur officiel DuckFightClub : sorties à 3,4 s, 4,5 s et 9,7 s. Rendus d'analyse MuJoCo (piège, poussée d'un robot tombé, contre le starter, contre hunter-stand) : [compilation](docs/media/highlights.gif).*
 
 ## Résultats
 
