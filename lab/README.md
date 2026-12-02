@@ -1,4 +1,27 @@
-# Labo DuckFight : banc de test rapide et recherche de stratégie
+# DuckFight lab
+
+## Map
+
+Run everything from `lab/` with the kit's Python: `alias dpy=../duckfight-sumo/.venv/bin/python`.
+
+| Group | Files | Purpose |
+|---|---|---|
+| Simulator | `fastsim.py`, `fastservo.py`, `test_fastservo.py` | Fast bout runner, bit-identical to the official judge on control bouts (`dpy fastsim.py` checks it). |
+| Fighters → ONNX | `strategies.py` (standing), `crawl.py` (prone), `ground.py` (first ground tests) | Turn a parameter dict into a complete `sumo_v1` ONNX: what we test is what we submit. |
+| Fight-level searches (CEM) | `search.py`, `search2.py` (standing), `prone_search.py` (prone) | Optimize a whole fighter on real bouts against a panel of opponents. Resumable (`state.json`). |
+| Drills (one skill at a time) | `forward_drill.py`, `spin_drill.py`, `push_drill.py` | Learn a single gait: crawl straight, pivot in place, push a lying robot. |
+| Evaluation & export | `try_fighter.py`, `cmp05.py`, `final_eval.py`, `finalize.py`, `fuzz.py`, `provenance.py` | Quick panel tests, comparison at 0.5 m, round-robin, export + **official** evaluator, robustness to extreme inputs, origin of an exported fighter. |
+| Analysis | `diag.py`, `analyze_diag.py`, `pose1s.py`, `exp_down.py`, `viz_cem.py` | Why we lose or draw (telemetry), state after 1 s, behaviour when a robot is down, CEM evolution viewer. |
+| `experiments/` | 28 one-off scripts | Comparisons and debugging done during the event; see [`experiments/README.md`](experiments/README.md). |
+| `submissions/` | exported fighters | Role, source and fingerprint of each file: [`submissions/README.md`](submissions/README.md). |
+| `runs/` | logs and parameters | Which run produced what: [`runs/README.md`](runs/README.md). |
+| `baselines/`, `opponents/` | reference fighters | Team baseline (hunter-stand) and sparring partners that mimic other teams. |
+
+The story of the winning fighter is in [`../docs/LINEAGE.md`](../docs/LINEAGE.md).
+
+## Notes (français)
+
+### Labo DuckFight : banc de test rapide et recherche de stratégie
 
 Tout se lance depuis `lab/` avec le Python du kit :
 
@@ -10,7 +33,7 @@ cd lab
 alias dpy=../duckfight-sumo/.venv/bin/python
 ```
 
-## Les pièces
+### Les pièces
 
 | Fichier | Rôle |
 |---|---|
@@ -31,13 +54,13 @@ La recherche v2 combine plusieurs techniques :
 - un tirage qui privilégie les adversaires difficiles, comme AlphaStar ;
 - une ligue de nos propres champions.
 
-## Ce qu'on a appris sur le jeu
+### Ce qu'on a appris sur le jeu
 
 - **Zone morte du réseau de marche.** Le robot reste immobile si on lui demande d'avancer à moins d'environ 0,25 m/s, ou de tourner sur place à moins d'environ 1,1 rad/s. Il ne recule pas, et sa vitesse réelle plafonne vers 0,3–0,4 m/s.
 - **Pourquoi le starter fait match nul.** Il se fige dès que sa cible passe derrière lui, car il envoie une rotation seule de ±0,8. La tactique « counter » de l'app reste aussi presque toujours sous le seuil : cet adversaire est quasi immobile.
 - **Contact sans victoire.** Le contact arrive en moins de 1,5 s, mais sans poussée dirigée vers le bord, tout finit en nul.
 
-## Commandes types
+### Commandes types
 
 ```bash
 dpy try_fighter.py runs/search2/best.json --seeds 5 --radius 0.5 1.0
@@ -69,6 +92,6 @@ dpy search2.py --out runs/search2b --init runs/search2/best.json --hours 2
 
 Pour revoir un combat à l'écran : `uv run duckfight serve` dans `duckfight-sumo/`, puis « Upload .onnx » avec le fichier de `submissions/`.
 
-## Débit
+### Débit
 
 Sur ce Mac (M4, 10 cœurs), le débit est d'environ 2,9 combats/s quand la machine est libre. Il baisse quand d'autres projets tournent en même temps.

@@ -1,91 +1,83 @@
-# DuckFight Hackathon : le robot qui se bat couché
+# DuckFight Hackathon: the robot that fights lying down
 
-**Équipe guido : 1ʳᵉ place sur 6 équipes** au DuckFightClub Physical AI Hackathon (AI Tinkerers Paris, 1ᵉʳ décembre 2026).
+**Team Guido: 1st place out of 6 teams** at the DuckFightClub tournament of the Physical AI Builders Day (AI Tinkerers Paris × apidays, PAIR(ED) Summit, 1 December 2026).
 
-Le tournoi oppose deux canards bipèdes simulés (MuJoCo) dans un ring circulaire de 0,5 m de rayon. Un combat dure 30 s, on gagne en faisant sortir l'adversaire, et la fin du temps donne un nul. Chaque équipe dépose une seule politique ONNX (72 observations en entrée, 14 consignes d'articulation en sortie, contrat `sumo_v1`).
+*Version française : [README.fr.md](README.fr.md)*
 
-Notre fighter gagnant, [`lab/submissions/prone-pc2-push.onnx`](lab/submissions/prone-pc2-push.onnx), ne marche pas : **il se jette au sol dès le départ et se bat couché**. Il rampe, pivote et pousse avec des rythmes d'articulations appris par recherche évolutionnaire.
+Two simulated bipedal ducks (MuJoCo) fight in a circular ring of radius 0.5 m. A bout lasts 30 s; you win by pushing the opponent out, and time-out is a draw. Each team submits one ONNX policy: 72 observations in, 14 joint targets out (`sumo_v1` contract).
 
-## Résultats
+Our winning fighter, [`lab/submissions/prone-pc2-push.onnx`](lab/submissions/prone-pc2-push.onnx), does not walk: **it throws itself to the ground at the start and fights lying down**. It crawls, pivots and pushes with joint rhythms learned by evolutionary search (cross-entropy method, CEM).
 
-Juge officiel du kit (`duckfight.evaluation.evaluate`), rayon 0,5 m, graines 601 à 605, les deux côtés, 7 adversaires (70 combats) :
+## Tournament
 
-| Fighter | Type | Victoires | Nuls | Défaites | Face-à-face contre hunter-stand |
-|---|---|---|---|---|---|
-| **prone-pc2-push** (vainqueur) | couché | **34** | 25 | 11 | **5 V / 4 N / 1 D** |
-| prone-sym-g12c15 | couché | 33 | 28 | 9 | 2 V / 8 N / 0 D |
-| hunter-stand | debout | 49 | 18 | 3 | — |
-| rookie-starter (fourni par le kit) | debout | 3 | 121 | 16 | (sur 140 combats, rayons 0,5 et 1 m) |
-
-En simulation sur 160 combats identiques à 0,5 m, contre 16 adversaires (dont des robots qui deviennent inertes une fois tombés), le vainqueur fait 0,728 (90 V / 53 N / 17 D) contre 0,691 pour prone-sym-g12c15.
-
-## Ce qu'on a construit
-
-Tout est dans [`lab/`](lab/) ; le kit officiel n'est pas copié ici (voir « Reproduire »).
-
-- **Un simulateur rapide, fidèle au juge** (`fastsim.py`) : mêmes physique, servos, juge et observations que le kit, bit pour bit sur les combats de contrôle, environ 3 fois plus rapide, en parallèle sur tous les cœurs.
-- **Fighter debout** (`strategies.py`, `search.py`) : un commandant paramétrique compilé en ONNX devant le réseau de marche du kit, réglé par méthode d'entropie croisée (CEM) sur environ 25 000 combats. Il contourne la zone morte du réseau de marche (rien ne bouge sous 0,25 m/s ou 1,1 rad/s).
-- **Fighter couché** (`crawl.py`, `prone_search.py`) : le robot tombe, puis chaque articulation suit une oscillation `biais + amplitude × sin(2π f t + phase)`. Trois rythmes sont appris séparément :
-  - **ramper** (`crawl.py gait`, `forward_drill.py`) ;
-  - **pivoter sur place** (`spin_drill.py`) ;
-  - **pousser** une masse inerte (`push_drill.py`).
-
-  Un pilotage choisit entre eux à partir des observations (angle vers la cible, marge au bord, contact).
-- **La symétrie.** Échanger gauche et droite et inverser le signe des articulations donne le rythme miroir, qui tourne ou dévie exactement dans l'autre sens (+0,51 / −0,51 tour/s). On en apprend un côté, et l'autre est gratuit.
-- **Un cap qui marche couché.** Une fois au sol, le cap habituel du robot (son axe avant) n'a plus de sens. La direction de rampement est recalculée à partir de la gravité vue par le robot (observations 3 à 5).
-- **Une étude des défaites par télémétrie** (`diag.py`, `analyze_diag.py`, `runs/diag/`) : 512 combats instrumentés, causes classées et chiffrées, relecture indépendante par plusieurs agents.
-- **Un visualiseur d'évolution CEM** (`viz_cem.py`, `runs/viz/cem-evolution.html`) : le meilleur candidat de chaque génération rejoue le même combat, vu de dessus.
-- **Un second PC** pour paralléliser les entraînements (`README_PC2.md`).
-
-## Ce qu'on a appris
-
-1. **Couché, on ne perd presque jamais.** Un robot qui reste au sol fait trébucher les adversaires qui foncent, et la plupart des équipes ont des robots qui foncent. Sur 312 combats, un robot simplement couché n'a perdu aucune fois.
-2. **La chute est à double tranchant.** Notre robot couché tombe en arrière, à 5 cm du bord, dans 100 % des combats. C'est la cause de toutes ses défaites, mais aussi de la majorité de ses victoires : l'adversaire debout trébuche sur lui et sort.
-3. **Un module doit être appris dans la situation où il servira.** Un rythme appris en partant d'un robot debout qui tombe ne marche plus quand il démarre depuis la position couchée du combat.
-4. **Attention à l'horloge.** Les fighters couchés lisent le temps dans l'observation 70 (`1 − temps écoulé / durée du combat`) et supposent 30 s. Nos exercices d'entraînement utilisaient des durées plus courtes, donc les rythmes battaient 2,5 à 4 fois trop vite pendant l'apprentissage. C'est ce qui empêchait la plupart des modules de marcher une fois branchés en combat. Corrigé en fin de journée, en gardant toujours une durée de 30 s : rampement droit à 50 cm/s, pivot à 0,92 tour/s, poussée à 48 cm.
-5. **Brancher un module ne suffit pas** : il faut réoptimiser le pilotage autour de lui, en vrais combats.
-
-Les rapports détaillés : [`RAPPORT_NUIT.md`](RAPPORT_NUIT.md) (fighter debout, nuit précédente) et [`PLAN_DEMAIN.md`](PLAN_DEMAIN.md).
-
-## Après le tournoi : modules corrigés
-
-Une fois l'erreur d'horloge corrigée (durée d'essai toujours à 30 s), les trois modules du robot couché ont été réentraînés dans les vraies conditions de combat :
-
-| Module | Exercice | Résultat |
+| Round | Fighter | Result |
 |---|---|---|
-| Rampement vers les jambes | `forward_drill.py` (vraie première seconde de combat, vrais adversaires) | **50 cm/s en ligne droite**, rotation quasi nulle |
-| Pivot depuis la position couchée | `spin_drill.py` | **0,92 tour/s**, sans changer de flanc |
-| Poussée en situation de combat | `push_drill.py --combat` | **48,6 cm** de recul d'une masse inerte |
+| Round 1 (12:00) | [`prone-g6c9`](lab/submissions/prone-g6c9.onnx): first prone fighter | **1st of 4** |
+| Round 2 (17:00) | [`prone-pc2-push`](lab/submissions/prone-pc2-push.onnx): same fighter + symmetric gaits + a dedicated push gait | **won against 2 teams** |
 
-Assemblé tel quel, le nouveau robot sort plus de robots au sol mais sort souvent lui-même du cercle (0,547 sur 96 combats à 0,5 m). Après 21 générations de réoptimisation du pilotage à 0,5 m (`prone_search.py --sym --levers --push-levers --radius 0.5`), il passe à 0,677, avec 11 défaites au lieu de 37. Il reste derrière le vainqueur du tournoi (0,766 sur les mêmes combats). Résultats dans `lab/runs/forward_drill/`, `lab/runs/spin_drill/`, `lab/runs/push_clock/` et `lab/runs/prone8_new/`.
+How we went from one to the other: [docs/LINEAGE.md](docs/LINEAGE.md). Every result: [docs/RESULTS.md](docs/RESULTS.md).
+Winners announced by the organizer: [LinkedIn post](https://www.linkedin.com/posts/nicolasgrenie_have-you-ever-seen-a-robot-duck-try-grappling-ugcPost-7533831363460771841-fHio/).
 
-## Reproduire
+## Team
+
+Built together, during the whole day, by **Guillaume Mombellet** and **Eduardo Cobos Fernandez**.
+
+## How the winner works
+
+1. **Fall on purpose.** At the start, the duck drops to the ground: a low centre of mass, and standing opponents that charge tend to trip over it.
+2. **Rhythmic gaits.** Each joint follows `bias + amplitude × sin(2π f t + phase)`. Three gaits are learned separately: **crawl**, **pivot in place**, **push**.
+3. **Symmetry for free.** Swapping left and right and flipping joint signs gives the mirror gait, which turns or drifts exactly the other way. We learn one side and get the other.
+4. **Steering from gravity.** Lying down, the robot's usual forward axis means nothing; the crawl direction is recomputed from gravity as seen by the robot (observations 3 to 5).
+5. **Switch gaits on the situation.** Angle to the target, margin to the edge and distance to the opponent decide between crawl, pivot and push (push below 0.40 m for the winner).
+
+## How we chose (and what we learned)
+
+- **We never trusted training scores.** Candidates were compared with the kit's official evaluator, on seeds never used in training, from both starting sides. The final fighter beat our Round-1 fighter 8–4, our best standing fighter 12–2 and the kit baselines (10–3, 8–4).
+- **Matchups are rock-paper-scissors.** A fighter optimized directly on fights beat ours 6–2, but lost to a spinning hybrid that ours beat 6–2. We picked the most robust fighter across opponents, not the winner of a single duel.
+- **Lying down, you almost never lose**, and falling is double-edged: it causes our rare losses but also most of our wins (the opponent trips over us).
+- **Mind the clock.** Prone fighters read time from observation 70 and assume 30 s; our drills used shorter bouts, so gaits ran 2.5 to 4 times too fast during training. Fixed after the tournament (see [README.fr.md](README.fr.md#après-le-tournoi--modules-corrigés)).
+
+## Repository map
+
+```
+README.md / README.fr.md    this page (EN / FR)
+docs/
+  LINEAGE.md                from the Round-1 fighter to the Round-2 winner, step by step
+  RESULTS.md                official-evaluator results and head-to-head duels
+  journal/                  working notes written during the event (FR)
+lab/
+  README.md                 map of the lab: what each script does
+  fastsim.py ...            core modules: simulator, fighters, searches, drills, evaluation
+  experiments/              one-off comparison and debugging scripts
+  submissions/              exported fighters (.onnx) + README: role and source of each file
+  baselines/ opponents/     reference fighters and sparring partners
+  runs/                     search logs and parameters + README index
+```
+
+`lab/provenance.py` reads the parameters stored inside any exported fighter and finds the run that produced it.
+
+## Reproduce
 
 ```bash
 git clone https://github.com/momgui/duckfight-hackathon.git
 cd duckfight-hackathon
-git clone https://github.com/picsoung/duckfight-sumo.git
+git clone --branch v0.2.0 --depth 1 https://github.com/picsoung/duckfight-sumo.git
 cd duckfight-sumo && uv sync --locked && uv run duckfight fetch-baselines && cd ..
 ```
 
-Le labo attend le kit dans `duckfight-sumo/` à la racine. Depuis `lab/` :
+The lab expects the kit (version 0.2.0, the tournament version) in `duckfight-sumo/` at the root. From `lab/`:
 
 ```bash
-../duckfight-sumo/.venv/bin/python fastsim.py
-```
-
-```bash
-../duckfight-sumo/.venv/bin/python cmp05.py
-```
-
-```bash
+../duckfight-sumo/.venv/bin/python fastsim.py        # the fast simulator matches the official judge
+../duckfight-sumo/.venv/bin/python cmp05.py          # compare fighters at the tournament radius
+../duckfight-sumo/.venv/bin/python provenance.py     # where each exported fighter comes from
 cd ../duckfight-sumo && uv run duckfight validate ../lab/submissions/prone-pc2-push.onnx
 ```
 
-La première commande vérifie que le simulateur rapide reproduit le juge officiel. La deuxième compare plusieurs fighters à 0,5 m. La troisième valide le fighter gagnant. Le mode d'emploi du labo est dans [`lab/README.md`](lab/README.md).
+Rebuilding the winner from its parameters is described in [docs/LINEAGE.md](docs/LINEAGE.md#rebuild-the-winner).
 
-## Licence et crédits
+## Licence and credits
 
-- Kit, simulateur et réseaux de marche : [picsoung/duckfight-sumo](https://github.com/picsoung/duckfight-sumo), licence Apache 2.0. Nos fichiers ONNX debout intègrent le réseau de marche `alpha_walking` du kit (voir [`NOTICE`](NOTICE)).
-- Code de ce dépôt : licence Apache 2.0.
-- Développé avec Claude Code.
+- Kit, simulator and walking networks: [picsoung/duckfight-sumo](https://github.com/picsoung/duckfight-sumo), Apache 2.0. Our standing ONNX files embed the kit's `alpha_walking` network (see [`NOTICE`](NOTICE)).
+- Code in this repository: Apache 2.0.
+- Developed with Claude Code.
