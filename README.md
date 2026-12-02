@@ -8,6 +8,10 @@ Two simulated bipedal ducks (MuJoCo) fight in a circular ring of radius 0.5 m. A
 
 Our winning fighter, [`lab/submissions/prone-pc2-push.onnx`](lab/submissions/prone-pc2-push.onnx), does not walk: **it throws itself to the ground at the start and fights lying down**. It crawls, pivots and pushes with joint rhythms learned by evolutionary search (cross-entropy method, CEM).
 
+![Highlights: our prone duck in action](docs/media/highlights.gif)
+
+*Four moments from real bouts of the winner at the tournament setting (0.5 m ring, 30 s), rendered in 3D with MuJoCo: the trap, pushing a fallen robot out, against the kit's starter, against our own standing champion. Individual clips: [trap](docs/media/hl_trap_pilot.gif), [push](docs/media/hl_push_lying.gif), [rookie](docs/media/hl_rookie.gif), [hunter-stand](docs/media/hl_vs_hunter_stand.gif).*
+
 ## Tournament
 
 | Round | Fighter | Result |

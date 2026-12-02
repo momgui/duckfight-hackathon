@@ -19,6 +19,10 @@ Le tournoi oppose deux canards bipèdes simulés (MuJoCo) dans un ring circulair
 
 Notre fighter gagnant, [`lab/submissions/prone-pc2-push.onnx`](lab/submissions/prone-pc2-push.onnx), ne marche pas : **il se jette au sol dès le départ et se bat couché**. Il rampe, pivote et pousse avec des rythmes d'articulations appris par recherche évolutionnaire.
 
+![Moments forts : notre canard couché en action](docs/media/highlights.gif)
+
+*Quatre moments tirés de vrais combats du vainqueur, dans les conditions du tournoi (ring de 0,5 m, 30 s), rendus en 3D avec MuJoCo : le piège, la poussée d'un robot tombé, contre le starter du kit, contre notre propre champion debout.*
+
 ## Résultats
 
 Juge officiel du kit (`duckfight.evaluation.evaluate`), rayon 0,5 m, graines 601 à 605, les deux côtés, 7 adversaires (70 combats) :
