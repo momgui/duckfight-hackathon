@@ -36,9 +36,9 @@ Built together, during the whole day, by **Guillaume Mombellet** ([@momgui](http
 
 ## Evolution in motion
 
-Speed search with the cross-entropy method (`lab/forward_drill.py`), in real fight conditions: each trial replays the true first second of a bout (the duck falls into its fight pose), then the candidate crawl runs on its own. Below, the best crawl of generations 0, 10, 30 and 50, filmed from the same fixed camera (referee off in this drill, so the duck keeps crawling past the ring; the other lying robot is the kit's `hold`).
+Speed search with the cross-entropy method (`lab/forward_drill.py`), in real fight conditions: each trial replays the true first second of a bout (the duck falls into its fight pose), then the candidate crawl runs on its own. Below, the base bot (the crawl our prone fighter used before this optimisation, 8 cm/s) and the best crawl of generations 0, 15 and 50 (31, 47 and 50 cm/s), filmed from the same fixed camera (referee off in this drill, so the duck keeps crawling past the ring; the other lying robot is the kit's `hold`).
 
-![Best crawl of generations 0, 10, 30 and 50](docs/media/crawl_evolution.gif)
+![Base bot, then the best crawl of generations 0, 15 and 50](docs/media/crawl_evolution.gif)
 
 ![Crawl speed per generation](docs/media/crawl_speed_curve.png)
 

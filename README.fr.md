@@ -78,9 +78,9 @@ Assemblé tel quel, le nouveau robot sort plus de robots au sol mais sort souven
 
 ## L'évolution en images
 
-Recherche de vitesse par méthode d'entropie croisée (`lab/forward_drill.py`), dans les vraies conditions de combat : chaque essai rejoue la vraie première seconde d'un combat (le canard tombe dans sa position de combat), puis le rampement candidat seul. Ci-dessous, le meilleur rampement des générations 0, 10, 30 et 50, filmé par la même caméra fixe (arbitre désactivé dans cet exercice, d'où le canard qui sort du ring ; l'autre robot couché est le `hold` du kit).
+Recherche de vitesse par méthode d'entropie croisée (`lab/forward_drill.py`), dans les vraies conditions de combat : chaque essai rejoue la vraie première seconde d'un combat (le canard tombe dans sa position de combat), puis le rampement candidat seul. Ci-dessous, le bot de base (le rampement qu'utilisait notre robot couché avant cette optimisation, 8 cm/s) puis le meilleur rampement des générations 0, 15 et 50 (31, 47 et 50 cm/s), filmés par la même caméra fixe (arbitre désactivé dans cet exercice, d'où le canard qui sort du ring ; l'autre robot couché est le `hold` du kit).
 
-![Meilleur rampement des générations 0, 10, 30 et 50](docs/media/crawl_evolution.gif)
+![Bot de base, puis meilleur rampement des générations 0, 15 et 50](docs/media/crawl_evolution.gif)
 
 ![Vitesse de rampement par génération](docs/media/crawl_speed_curve.png)
 
