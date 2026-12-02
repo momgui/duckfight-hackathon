@@ -13,7 +13,7 @@ Annonce des gagnants par l'organisateur : [post LinkedIn](https://www.linkedin.c
 
 Le passage de l'un à l'autre : [docs/LINEAGE.md](docs/LINEAGE.md). Tous les résultats : [docs/RESULTS.md](docs/RESULTS.md).
 
-**Équipe.** **Équipe.** Guillaume Mombellet ([@momgui](https://github.com/momgui)) et Eduardo Cobos Fernandez ([@educob23](https://github.com/educob23)), on a travaillé ensemble toute la journée.
+**Équipe.** Guillaume Mombellet ([@momgui](https://github.com/momgui)) et Eduardo Cobos Fernandez ([@educob23](https://github.com/educob23)), on a travaillé ensemble toute la journée.
 
 Le tournoi oppose deux canards bipèdes simulés (MuJoCo) dans un ring circulaire de 0,5 m de rayon. Un combat dure 30 s, on gagne en faisant sortir l'adversaire, et la fin du temps donne un nul. Chaque équipe dépose une seule politique ONNX (72 observations en entrée, 14 consignes d'articulation en sortie, contrat `sumo_v1`).
 
