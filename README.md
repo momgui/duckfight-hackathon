@@ -1,6 +1,6 @@
 # DuckFight Hackathon: the robot that fights lying down
 
-**Team Guido: 1st place out of 6 teams** at the DuckFightClub tournament of the Physical AI Builders Day (AI Tinkerers Paris × apidays, PAIR(ED) Summit, 1 December 2026).
+**Team Guido ([Guillaume Mombellet](https://github.com/momgui) & [Eduardo Cobos Fernandez](https://github.com/educob23)): 1st place out of 6 teams** at the DuckFightClub tournament of the Physical AI Builders Day (AI Tinkerers Paris × apidays, PAIR(ED) Summit, 1 December 2026).
 
 *Version française : [README.fr.md](README.fr.md)*
 
