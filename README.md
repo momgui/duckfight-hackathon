@@ -36,13 +36,16 @@ Built together, during the whole day, by **Guillaume Mombellet** ([@momgui](http
 
 ## Evolution in motion
 
-Speed search with the cross-entropy method (`lab/forward_drill.py`), in real fight conditions: each trial replays the true first second of a bout (the duck falls into its fight pose), then the candidate crawl runs on its own. Below, the base bot (the crawl our prone fighter used before this optimisation, 8 cm/s) and the best crawl of generations 0, 15 and 50 (31, 47 and 50 cm/s), filmed from the same fixed camera (referee off in this drill, so the duck keeps crawling past the ring; the other lying robot is the kit's `hold`).
+Two modules of the prone duck, optimised by evolutionary search (cross-entropy method) in real fight conditions (real 30 s clock), each shown before and after optimisation:
 
-![Base bot, then the best crawl of generations 0, 15 and 50](docs/media/crawl_evolution.gif)
+- **left, crawl speed** (`lab/forward_drill.py`): each trial replays the true first second of a bout, then the crawl runs on its own. The base bot is the crawl our prone fighter used before this optimisation.
+- **right, spin speed** (`lab/spin_drill.py`): the duck first crawls into its fight pose, then pivots in place from 3 s to 7 s. The base pivot is the one our prone fighter used before.
 
-![Crawl speed per generation](docs/media/crawl_speed_curve.png)
+![Base vs last generation: crawl speed (left) and spin speed (right)](docs/media/evolution.gif)
 
-Regenerate: `lab/render_evolution.py` (MuJoCo offscreen rendering, kit environment) then `python3 lab/make_gifs.py` (Pillow).
+![Base vs last generation](docs/media/evolution_chart.png)
+
+Crawl: 8 → 51 cm/s straight ahead (×7). Spin: 0.03 → 0.93 turn/s from the fight pose (×31), without rolling to the other flank. In the crawl drill the referee is off, so the duck keeps crawling past the ring; the other lying robot is the kit's `hold`. Regenerate: `lab/render_evolution2.py` (MuJoCo offscreen rendering, kit environment) then `python3 lab/make_gifs2.py` (Pillow).
 
 ## How we chose (and what we learned)
 
